@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<header class="p-head">
+  <span class="p-logo">🧰</span>
+  <h1>ブラウザお助けツール</h1>
+  <button id="openOptions" class="p-gear" title="設定">⚙️</button>
+</header>
+
+<nav class="p-tabs">
+  <button class="p-tab active" data-tab="snip">定型文</button>
+  <button class="p-tab" data-tab="memo">メモ</button>
+  <button class="p-tab" data-tab="tabs">タブ整理</button>
+  <button class="p-tab" data-tab="ai">要約</button>
+</nav>
+
+<!-- 定型文スニペット -->
+<section class="p-panel active" data-panel="snip">
+  <input type="search" id="snipSearch" class="p-search" placeholder="定型文を検索…">
+  <div id="snipList" class="p-list"></div>
+  <p class="p-hint">入力欄にカーソルを置いて「挿入」を押すと、その欄に差し込みます。<br><code>{お客様名}</code> のような <code>{ }</code> は挿入時に入力できます。</p>
+  <button id="addSnip" class="p-btn p-btn-ghost">＋ 定型文を追加（設定画面）</button>
+</section>
+
+<!-- メモ -->
+<section class="p-panel" data-panel="memo">
+  <textarea id="memoInput" class="p-textarea" rows="3" placeholder="メモを書く…（ページのURLも一緒に保存します）"></textarea>
+  <div class="p-row">
+    <button id="memoSave" class="p-btn p-btn-primary">保存</button>
+    <button id="memoFromSel" class="p-btn p-btn-ghost">選択テキストを取り込み</button>
+  </div>
+  <div id="memoList" class="p-list"></div>
+</section>
+
+<!-- タブ整理 -->
+<section class="p-panel" data-panel="tabs">
+  <p class="p-stat" id="tabStat">—</p>
+  <div class="p-actions">
+    <button id="dedupeTabs" class="p-btn p-btn-ghost">重複タブを閉じる</button>
+    <button id="saveTabs" class="p-btn p-btn-ghost">開いているタブを保存</button>
+    <button id="restoreTabs" class="p-btn p-btn-ghost">保存したタブを開く</button>
+    <button id="sortTabs" class="p-btn p-btn-ghost">ドメイン順に並べ替え</button>
+  </div>
+  <div id="savedTabsBox" class="p-saved"></div>
+</section>
+
+<!-- 要約（AI） -->
+<section class="p-panel" data-panel="ai">
+  <div id="aiNoKey" class="p-notice hidden">
+    要約には、設定画面でご自身のAPIキー（Claude / OpenAI）を登録してください。
+    <button id="aiOpenOptions" class="p-link">設定を開く</button>
+  </div>
+  <button id="summarize" class="p-btn p-btn-primary p-btn-block">このページを要約する</button>
+  <div id="aiResult" class="p-airesult"></div>
+</section>
+
+<div id="toast" class="p-toast"></div>
+<script src="popup.js"></script>
+</body>
+</html>

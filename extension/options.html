@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>ブラウザお助けツール — 設定</title>
+<link rel="stylesheet" href="options.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="o-head">
+    <span class="o-logo">🧰</span>
+    <h1>ブラウザお助けツール — 設定</h1>
+  </header>
+
+  <!-- 定型文 -->
+  <section class="card">
+    <h2>定型文スニペット</h2>
+    <p class="note">よく使う文章を登録しておくと、ポップアップから入力欄にワンクリックで挿入できます。本文に <code>{お客様名}</code> のように <code>{ }</code> を書くと、挿入時に値を入力できます。</p>
+    <div id="snipEditor" class="snip-editor"></div>
+    <button id="addRow" class="btn btn-ghost">＋ 行を追加</button>
+    <div class="row gap">
+      <button id="saveSnips" class="btn btn-primary">保存する</button>
+      <button id="exportJson" class="btn btn-ghost">JSONで書き出し</button>
+      <label class="btn btn-ghost file-label">JSONを読み込み<input type="file" id="importJson" accept="application/json" hidden></label>
+    </div>
+    <p id="snipStatus" class="status"></p>
+  </section>
+
+  <!-- AI設定 -->
+  <section class="card">
+    <h2>AI要約の設定（任意）</h2>
+    <p class="note">「要約」機能を使うには、ご自身のAPIキーを登録してください。キーはこのブラウザの拡張ストレージにのみ保存され、要約時に各社APIへ直接送信されます。<strong>不特定多数に配布する用途には向きません</strong>（その場合はサーバー経由が必要です）。</p>
+    <div class="grid">
+      <label class="field">
+        <span>プロバイダ</span>
+        <select id="provider">
+          <option value="claude">Claude（Anthropic）</option>
+          <option value="openai">OpenAI</option>
+        </select>
+      </label>
+      <label class="field">
+        <span>モデル</span>
+        <select id="model"></select>
+      </label>
+    </div>
+    <label class="field">
+      <span>APIキー</span>
+      <input type="password" id="apiKey" placeholder="sk-ant-... / sk-..." autocomplete="off">
+    </label>
+    <button id="saveAi" class="btn btn-primary">AI設定を保存</button>
+    <p id="aiStatus" class="status"></p>
+  </section>
+</div>
+<script src="options.js"></script>
+</body>
+</html>

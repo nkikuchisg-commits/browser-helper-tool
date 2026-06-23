@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ブラウザお助けツール｜Chrome拡張（定型文・メモ・タブ整理・AI要約）</title>
+<meta name="description" content="定型文スニペット挿入・クイックメモ・タブ整理・ページ要約(AI)を1つにまとめたChrome拡張機能（Manifest V3）。バニラJavaScriptで制作。">
+<meta property="og:title" content="ブラウザお助けツール（Chrome拡張）">
+<meta property="og:description" content="定型文・メモ・タブ整理・AI要約を1つにまとめたChrome拡張機能。">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧰</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <span class="badge-mv3">Chrome拡張 / Manifest V3</span>
+      <h1><span class="logo">🧰</span> ブラウザお助けツール</h1>
+      <p class="lead">毎日のブラウザ作業を時短する「4つの道具」を、1つの拡張機能にまとめました。<br>定型文の挿入・メモ・タブ整理・ページ要約を、ツールバーのワンクリックで。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://github.com/nkikuchisg-commits/browser-helper-tool" target="_blank" rel="noopener">ソースコードを見る ↗</a>
+        <a class="btn btn-ghost" href="#install">インストール方法</a>
+      </div>
+    </div>
+
+    <!-- ポップアップのモック -->
+    <div class="mock" aria-hidden="true">
+      <div class="mock-head"><span>🧰</span><strong>ブラウザお助けツール</strong><span class="mock-gear">⚙️</span></div>
+      <div class="mock-tabs"><span class="on">定型文</span><span>メモ</span><span>タブ整理</span><span>要約</span></div>
+      <div class="mock-body">
+        <div class="mock-search">定型文を検索…</div>
+        <div class="mock-item">
+          <div class="mi-label">お礼メール 冒頭</div>
+          <div class="mi-body">{お客様名}様　いつもお世話になっております。</div>
+          <div class="mi-row"><span class="mi-btn on">挿入</span><span class="mi-btn">コピー</span></div>
+        </div>
+        <div class="mock-item">
+          <div class="mi-label">署名</div>
+          <div class="mi-body">──────────　株式会社○○　{担当者名}</div>
+          <div class="mi-row"><span class="mi-btn on">挿入</span><span class="mi-btn">コピー</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="features">
+    <h2>4つの機能</h2>
+    <div class="feature-grid">
+      <article class="feature">
+        <div class="f-icon">✍️</div>
+        <h3>定型文スニペット挿入</h3>
+        <p>よく使う文章を登録し、入力欄にカーソルを置いて<strong>ワンクリックで挿入</strong>。<code>{お客様名}</code> のような変数は挿入時に入力できます。右クリックから選択テキストを定型文に登録も可能。</p>
+      </article>
+      <article class="feature">
+        <div class="f-icon">📝</div>
+        <h3>クイックメモ／記録</h3>
+        <p>気になったことを<strong>ページのURLと一緒に保存</strong>。選択テキストの取り込み・コピー・元ページを開く・削除に対応。右クリックメニューからも保存できます。</p>
+      </article>
+      <article class="feature">
+        <div class="f-icon">🗂️</div>
+        <h3>タブ整理・一括操作</h3>
+        <p><strong>重複タブを閉じる／開いているタブを保存・復元／ドメイン順に並べ替え</strong>。散らかったタブをワンクリックで整理し、作業セットをまとめて開き直せます。</p>
+      </article>
+      <article class="feature">
+        <div class="f-icon">✨</div>
+        <h3>ページ要約（AI）</h3>
+        <p>今見ているページの本文を読み取り、<strong>要点を箇条書きに要約</strong>。Claude / OpenAI に対応（ご自身のAPIキーを設定）。長い記事の概要把握を一瞬で。</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="install" class="install">
+    <h2>インストール方法（開発者モード）</h2>
+    <ol class="steps">
+      <li><a href="https://github.com/nkikuchisg-commits/browser-helper-tool" target="_blank" rel="noopener">GitHubのリポジトリ</a>を「Code → Download ZIP」でダウンロードし、解凍します。</li>
+      <li>Chromeで <code>chrome://extensions</code> を開き、右上の<strong>「デベロッパーモード」</strong>をオンにします。</li>
+      <li><strong>「パッケージ化されていない拡張機能を読み込む」</strong>をクリックし、解凍したフォルダの中の <code>extension</code> フォルダを選びます。</li>
+      <li>ツールバーに 🧰 アイコンが表示されます。クリックして使えます（ショートカット <code>Ctrl+Shift+Y</code>）。</li>
+    </ol>
+    <p class="note">※ AI要約を使う場合のみ、拡張の「設定」画面でご自身のAPIキーを登録してください。キーは拡張のローカルストレージにのみ保存されます。</p>
+  </section>
+
+  <section class="tech">
+    <h2>技術</h2>
+    <ul class="tech-list">
+      <li>Chrome拡張 <strong>Manifest V3</strong>（service worker / popup / options / context menus）</li>
+      <li><strong>バニラJavaScript</strong>・外部ライブラリ/フレームワーク不使用</li>
+      <li><code>chrome.storage</code> によるデータ保存、<code>chrome.scripting</code> による入力欄への挿入・本文取得、<code>chrome.tabs</code> によるタブ操作</li>
+      <li>AI要約は <code>fetch</code> で各社APIに直接接続（キーは利用者のブラウザ内に保存）</li>
+      <li>定型文の <strong>JSONインポート／エクスポート</strong>に対応</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <p>制作：菊池 — Chrome拡張（Manifest V3）／バニラJavaScript。<a href="https://github.com/nkikuchisg-commits/browser-helper-tool" target="_blank" rel="noopener">GitHubでソースを見る ↗</a></p>
+</footer>
+</body>
+</html>
